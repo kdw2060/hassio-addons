@@ -1,6 +1,6 @@
 {
   "name": "hass-calendar-addon",
-  "version": "0.520",
+  "version": "0.521",
   "description": "Addon to consume caldav and google calendars and make the calendar events available as sensordata in Home Assistant.",
   "main": "index.js",
   "scripts": {
@@ -12,11 +12,11 @@
   "license": "MIT",
   "dependencies": {
     "axios": "^1.18.0",
-    "cheerio": "^1.0.0-rc.10",
-    "full-icu": "^1.5.0",
-    "googleapis": "^92.0.0",
+    "cheerio": "^1.0.0",
+    "full-icu": "^1.6.0",
+    "googleapis": "^191.0.0",
     "luxon": "^3.0.1",
-    "node-cron": "^3.0.3",
+    "node-cron": "^4.7.0",
     "node-ical": "^0.22.1"
   }
 }

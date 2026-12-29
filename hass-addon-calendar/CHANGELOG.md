@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.521 | 2026-12-29
+
+Bumped versions of dependencies.
+
+🐛 BUGFIXES
+Added proposed changes from Github issue #80:
+- installing ICU data in container
+- checking for empty calendars before posting the data to Home Assitant
+
 ## 0.520 | 2026-08-13
 
 🎁 NEW

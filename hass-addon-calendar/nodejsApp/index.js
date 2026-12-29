@@ -319,7 +319,12 @@ async function getEvents() {
           const keyfile = calendar.googleServiceAccountKeyfile;
           const key = JSON.parse(fs.readFileSync("/config/" + keyfile, "utf-8"));
           const SCOPES = ["https://www.googleapis.com/auth/calendar"];
-          var auth = new google.auth.JWT(key.client_email, null, key.private_key, SCOPES, key.client_email);
+          var auth = new google.auth.JWT({
+            email: key.client_email,
+            key: key.private_key,
+            scopes: SCOPES,
+            subject: key.client_email,
+          });
           let today = now.toISOString();
           let future = userDaterangeEnd.toISOString();
           const api = google.calendar({ version: "v3", auth });
@@ -489,6 +494,10 @@ async function postEvents(sensorName) {
   let fileContent = await fs.promises.readFile('/data/allFutureEvents.json', 'utf-8');
   let events = JSON.parse(fileContent);
   let numberOfEvents = events[`${sensorName}`].length;
+  if (numberOfEvents == 0 || numberOfEvents === undefined) {
+    console.log("No events found for " + sensorName + " at: " + new Date());
+    return;
+  }
   try {
     await axios.post(
         "http://supervisor/core/api/states/sensor." + sensorName,

@@ -7,6 +7,7 @@ RUN apk add --no-cache \
     npm \
     git \
     build-base \
+    icu-data-full \
     # Clean up apk cache in the same layer to reduce final image size
     && rm -rf /var/cache/apk/*
 
